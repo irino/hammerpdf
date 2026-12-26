@@ -1684,6 +1684,62 @@ pub fn tools() -> Vec<ToolDef> {
             &["from"],
         )),
         t(
+            "shelf_list",
+            "List shelf files",
+            "List supported PDF and image files in a folder (`dir`). Respects `--root` and `--automation-read-root`. Skips hidden and temporary files (`.tmp`, `.part`, `~`, `.`).",
+        )
+        .ro()
+        .with(schema(
+            json!({
+                "dir": path_arg(),
+                "recursive": { "type": "boolean", "description": "Scan subdirectories recursively (default false)." },
+                "kind": { "type": "string", "enum": ["pdf", "image"], "description": "Optional filter: `pdf` or `image`." },
+                "name_contains": { "type": "string", "description": "Case-insensitive substring filter on file names." },
+                "max_entries": { "type": "integer", "minimum": 1, "maximum": 50000, "description": "Maximum number of entries to return (default 1000)." },
+            }),
+            &["dir"],
+        )),
+        t(
+            "shelf_stack",
+            "Stack files into one PDF",
+            "Combine multiple PDF and/or image files (`sources`) in order into a single PDF written atomically to `out`. Keeps source files unless `remove_sources` is true.",
+        )
+        .with(schema(
+            json!({
+                "sources": { "type": "array", "items": path_arg(), "minItems": 1, "maxItems": 512 },
+                "out": path_arg(),
+                "remove_sources": { "type": "boolean", "description": "Remove source files after atomic write succeeds (default false)." },
+            }),
+            &["sources", "out"],
+        )),
+        t(
+            "shelf_unstack",
+            "Unstack PDF into single-page PDFs",
+            "Split a multi-page PDF (`source`) into one single-page PDF per page inside `out_dir`, written atomically with numbered filenames. Keeps the source file unless `remove_source` is true.",
+        )
+        .with(schema(
+            json!({
+                "source": path_arg(),
+                "out_dir": path_arg(),
+                "stem_override": { "type": "string", "description": "Optional output filename stem." },
+                "remove_source": { "type": "boolean", "description": "Remove the original PDF after all outputs succeed (default false)." },
+            }),
+            &["source", "out_dir"],
+        )),
+        t(
+            "shelf_move",
+            "Move shelf file",
+            "Move a file (`source`) into another directory (`dest_dir`). Uses `conflict: \"rename\"` (default) or `\"fail\"` when a file with the same name already exists.",
+        )
+        .with(schema(
+            json!({
+                "source": path_arg(),
+                "dest_dir": path_arg(),
+                "conflict": { "type": "string", "enum": ["rename", "fail"], "description": "Conflict policy (default rename)." },
+            }),
+            &["source", "dest_dir"],
+        )),
+        t(
             "doc_scan",
             "Scan documents",
             "Discover WIA, TWAIN, or eSCL/AirPrint scanners (`action: \"list\"`) or acquire pages from a scanner into a new unsaved document (`action: \"scan\"`, or append them to an open `doc` as one undoable edit). Supports DPI, colour mode (`color`, `gray`, `bw`), paper source (`flatbed`, `adf`, `duplex`), paper size (`a4`, `letter`, `legal`, `auto`), optional `fast`, optional `deskew`, optional `ocr` language (`en`, `th`, `th+en`), explicit `escl` host/URL, and optional `out` path.",

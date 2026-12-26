@@ -64,6 +64,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("ocr", Class::Layer(4)),
     ("create", Class::Layer(4)),
     ("scan", Class::Layer(4)),
+    ("shelf", Class::Layer(4)),
     ("export", Class::Layer(4)),
     ("optimize", Class::Layer(4)),
     ("preflight", Class::Layer(4)),

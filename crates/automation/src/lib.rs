@@ -35,6 +35,7 @@ mod printing;
 mod reading;
 mod redact;
 mod scan;
+mod shelf;
 mod signing;
 mod text_cache;
 mod tools;

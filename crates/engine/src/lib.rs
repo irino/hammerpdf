@@ -56,6 +56,7 @@ pub mod scan_clean;
 mod scan_colours;
 mod scan_fields;
 mod session;
+pub mod shelf;
 pub mod signature_image;
 pub mod signature_scan;
 mod sources;

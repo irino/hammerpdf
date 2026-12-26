@@ -526,6 +526,7 @@ pub(crate) fn page_area(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
 /// What the main pane shows: tab `main`, or Home or Combine files while it has none.
 fn main_pane(app: &mut PdfCraftApp, main: Option<usize>, ui: &mut egui::Ui) {
     match main {
+        None if app.shelf_showing() => crate::shelf_ui::page(app, ui),
         None if app.combine_showing() => crate::combine_ui::page(app, ui),
         None => crate::home::show(app, ui),
         Some(index) => match crate::compare_ui::side_by_side(app, index) {

@@ -153,6 +153,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
+                .or_else(|| self.shelf_showing().then(|| tl!("Document Shelf").to_owned()))
                 .map_or_else(|| crate::brand::APP_NAME.to_owned(), |name| format!("{name}{mark} — {}", crate::brand::APP_NAME))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
@@ -481,6 +482,7 @@ impl PdfCraftApp {
             combine_draft: Vec::new(),
             combine_conflicts: Default::default(),
             combine_tab: Default::default(),
+            shelf_tab: Default::default(),
             combine_columns: Default::default(),
             combine_view: Default::default(),
             combine_zoom: 1.0,

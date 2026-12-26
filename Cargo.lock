@@ -6353,6 +6353,7 @@ dependencies = [
  "icu_properties",
  "idna",
  "image",
+ "log",
  "pdfcraft-a11y",
  "pdfcraft-annot",
  "pdfcraft-audit",
@@ -6377,6 +6378,7 @@ dependencies = [
  "pdfcraft-redact",
  "pdfcraft-render",
  "pdfcraft-scan",
+ "pdfcraft-shelf",
  "pdfcraft-sign",
  "pdfcraft-testkit",
  "pdfcraft-xfa",
@@ -6647,6 +6649,19 @@ dependencies = [
  "thiserror 2.0.21",
  "windows",
  "windows-core",
+]
+
+[[package]]
+name = "pdfcraft-shelf"
+version = "0.23.2"
+dependencies = [
+ "chrono",
+ "log",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "tempfile",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

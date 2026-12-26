@@ -57,6 +57,10 @@ impl Automation {
             "doc_open" => self.doc_open(&a)?,
             "doc_batch" => self.doc_batch(&a)?,
             "doc_list" => json!({ "documents": self.session.docs().iter().map(summary).collect::<Vec<_>>() }),
+            "shelf_list" => self.shelf_list(&a)?,
+            "shelf_stack" => self.shelf_stack(&a)?,
+            "shelf_unstack" => self.shelf_unstack(&a)?,
+            "shelf_move" => self.shelf_move(&a)?,
             "doc_info" => {
                 let id = self.doc(&a)?.id;
                 self.session.refresh_fonts(id);

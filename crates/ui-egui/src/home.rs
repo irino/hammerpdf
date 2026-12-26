@@ -31,6 +31,7 @@ const RECOMMENDED: [&str; 5] = ["organize", "comment", "form", "edit", "protect"
 enum Asked {
     Select(&'static str),
     Open,
+    OpenShelf,
     Unpin(&'static str),
     PinTools,
 }
@@ -156,6 +157,17 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         .section(StartPlace::BeforeRecent, |ui, _| {
             let _ = Text::new(tl!("Welcome to HammerPDF")).role(TypeRole::Display).show(ui);
             let _ = Text::new(tl!("An open-source PDF workbench — local, private, and scriptable.").to_string()).show(ui);
+            #[cfg(not(target_arch = "wasm32"))]
+            if Button::new(tl!("Document Shelf").to_string())
+                .id_salt("open-document-shelf")
+                .variant(Variant::GHOST)
+                .icon(IconId::new("folder_open"))
+                .show(ui)
+                .clicks
+                > 0
+            {
+                asked.borrow_mut().push(Asked::OpenShelf);
+            }
             Stack::new().label(tl!("Recommended tools")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(ui, |ui, _| {
                 let _ = Text::new(tl!("Recommended tools").to_string()).role(TypeRole::Heading).show(ui);
                 recommended_grid(ui, &recommended, &asked);
@@ -221,6 +233,7 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         match ask {
             Asked::Select(id) => app.select_tool(ui.ctx(), id),
             Asked::Open => app.open_dialog(),
+            Asked::OpenShelf => app.open_shelf(),
             Asked::Unpin(id) => app.unpin_tool(id),
             // PLAN: assumed `PdfCraftApp::open_pin_tools(&mut self)` (pdf-dialogs-w9).
             Asked::PinTools => app.open_pin_tools(),

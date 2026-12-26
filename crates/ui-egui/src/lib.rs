@@ -190,6 +190,7 @@ use workflows::optimize_ui;
 use workflows::print_paper;
 use workflows::print_ui;
 use workflows::scan_clean_ui;
+use workflows::shelf_ui;
 use workflows::web_print;
 
 /// A background job queue of the app, built over the host's jobs and the app's wake.
@@ -639,6 +640,8 @@ pub struct PdfCraftApp {
     pub combine_conflicts: combine_ui::ConflictPreview,
     /// The Combine files tab: whether it is open, shown, its selection and undo history.
     pub combine_tab: combine_ui::CombineTab,
+    /// The Document Shelf view (folder browser, hot-folder watcher, stack/unstack).
+    pub shelf_tab: shelf_ui::ShelfTab,
     /// The Combine files table's column order and widths (kept in the settings).
     pub combine_columns: craft::ui::contract::ColumnLayout,
     /// Combine files as thumbnails or as the table (kept in the settings).
